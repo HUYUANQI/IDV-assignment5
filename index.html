@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDV Assignment 5 — Final Integrated Dashboard</title>
+
+<style>
+/* ------------------------------------------------
+   GLOBAL BACKGROUND (保持原样)
+--------------------------------------------------*/
+body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    color: #e2e8f0;
+    overflow-x: hidden;
+    background: linear-gradient(120deg, #1e3a8a, #0f172a, #1e40af);
+    background-size: 300% 300%;
+    animation: gradientFlow 14s ease infinite;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 粒子背景 */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image:
+        radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+/* ------------------------------------------------
+   LEFT NAVIGATION — 改成按钮风格
+--------------------------------------------------*/
+.nav {
+    position: fixed;
+    left: 0; top: 0;
+    width: 210px;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(12px);
+    padding: 40px 20px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+.nav h2 {
+    color: #fff;
+    margin-bottom: 25px;
+}
+
+/* 改成圆角按钮 */
+.nav button {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #dbeafe;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 12px;
+
+    cursor: pointer;
+    transition: 0.28s ease;
+    text-align: left;
+}
+
+/* hover 效果 */
+.nav button:hover {
+    background: rgba(255,255,255,0.18);
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    color: #fff;
+}
+
+/* active 按钮 */
+.nav button.active {
+    background: rgba(59,130,246,0.9);
+    border-color: rgba(255,255,255,0.4);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(59,130,246,0.55);
+}
+
+
+/* ------------------------------------------------
+   MAIN CONTENT（保持）
+--------------------------------------------------*/
+.main {
+    margin-left: 260px;
+    padding: 50px;
+}
+
+h1 {
+    color: #fff;
+    font-size: 40px;
+    margin-bottom: 10px;
+    animation: fadeIn 1s ease-out;
+}
+
+.subtitle {
+    color: #cbd5e1;
+    margin-bottom: 40px;
+}
+
+/* ------------------------------------------------
+   IFRAME DISPLAY AREA
+--------------------------------------------------*/
+#viewer-box {
+    width: 100%;
+    height: 780px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    backdrop-filter: blur(18px);
+    overflow: hidden;
+    margin-top: 30px;
+}
+
+#viewer {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* card 保持 */
+.card {
+    background: rgba(255,255,255,0.08);
+    padding: 26px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+.card h2 { color: #fff; }
+.card p { color: #e2e8f0; }
+
+</style>
+</head>
+
+<body>
+
+<!-- LEFT NAV -->
+<div class="nav">
+    <h2>Navigation</h2>
+
+    <button onclick="loadPage(1)">Assignment 1</button>
+    <button onclick="loadPage(2)">Assignment 2</button>
+    <button onclick="loadPage(3)">Assignment 3</button>
+    <button onclick="loadPage(4)">Assignment 4</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<h1>IDV Assignment 5 — Final Integrated Submission</h1>
+<p class="subtitle">This page consolidates all previous assignments (A1–A4) into one interactive display area.</p>
+
+<!-- INFO -->
+<div class="card">
+    <h2>Instructions</h2>
+    <p>Click the buttons on the left to load assignments in the viewer area.</p>
+</div>
+
+<!-- IFRAME DISPLAY AREA -->
+<div id="viewer-box">
+    <iframe id="viewer"></iframe>
+</div>
+
+</div>
+
+<script>
+const navBtns = document.querySelectorAll(".nav button");
+
+function loadPage(num){
+
+    // 设置 active 样式
+    navBtns.forEach(btn => btn.classList.remove("active"));
+    event.target.classList.add("active");
+
+    const links = {
+        1: "https://huyuanqi.github.io/IDV-assignment1/",
+        2: "https://huyuanqi.github.io/IDV-assignment2/",
+        3: "https://huyuanqi.github.io/IDV-assignment3/",
+        4: "https://huyuanqi.github.io/IDV-assignment4/"
+    };
+
+    document.getElementById("viewer").src = links[num];
+}
+</script>
+
+</body>
+</html>
